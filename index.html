@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#174a37">
+  <meta name="description" content="记录 54 张扑克牌的收集进度">
+  <title>扑克收集册</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="assets/icon-192.png" alt="扑克收集册图标" width="48" height="48">
+        <div>
+          <h1>扑克收集册</h1>
+          <p id="summaryText">已收集 0 / 54 张</p>
+        </div>
+      </div>
+      <button class="icon-button header-button" id="moreButton" type="button" aria-label="更多操作" title="更多操作">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </div>
+    <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="收集统计">
+      <div class="stat-item">
+        <span class="stat-value" id="ownedCount">0</span>
+        <span class="stat-label">已有</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value missing-value" id="missingCount">54</span>
+        <span class="stat-label">缺少</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-value" id="percentCount">0%</span>
+        <span class="stat-label">进度</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="筛选和排序">
+      <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="按收集状态筛选">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-filter="all">全部 <span>54</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-filter="owned">已有 <span id="ownedTabCount">0</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-filter="missing">缺少 <span id="missingTabCount">54</span></button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="segmented" id="sortControl" aria-label="排序方式">
+          <button class="active" type="button" data-sort="suit">花色</button>
+          <button type="button" data-sort="rank">点数</button>
+          <button type="button" data-sort="status">状态</button>
+        </div>
+        <button class="icon-button" id="sortDirection" type="button" aria-label="切换排序方向" title="切换排序方向">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12m0 0-3-3m3 3 3-3M16 18V6m0 0-3 3m3-3 3 3"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="collection-section">
+      <div class="section-heading">
+        <h2 id="collectionTitle">全部牌</h2>
+        <span id="visibleCount">54 张</span>
+      </div>
+      <div class="card-grid" id="cardGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-symbol">✓</div>
+        <h2>已经集齐了</h2>
+        <p>当前分类中没有缺少的牌</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="menu-popover" id="moreMenu" hidden>
+    <button type="button" id="exportButton">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+      导出记录
+    </button>
+    <button type="button" id="importButton">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0 4 4m-4-4L8 7M5 17v3h14v-3"/></svg>
+      导入记录
+    </button>
+    <button type="button" id="resetButton" class="danger-action">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+      清空记录
+    </button>
+  </div>
+
+  <input id="importInput" type="file" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="confirmDialog">
+    <form method="dialog">
+      <div class="dialog-icon">!</div>
+      <h2>清空所有记录？</h2>
+      <p>54 张牌都会恢复为“缺少”状态。</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary-button">取消</button>
+        <button value="confirm" class="danger-button">清空</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
